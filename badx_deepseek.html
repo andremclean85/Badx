@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bad-X Tha Boss - International DJ</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: #ccc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #000;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Banner Styles */
+        .banner {
+            background-color: #000;
+            text-align: center;
+            padding: 50px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .banner p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            padding: 60px 0;
+        }
+        
+        .bio-section {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+        
+        .bio-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .bio-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .bio-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .bio-images {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .bio-images img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+        
+        .bio-images img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Slideshow Styles */
+        .slideshow-container {
+            max-width: 1000px;
+            position: relative;
+            margin: 60px auto;
+        }
+        
+        .mySlides {
+            display: none;
+            text-align: center;
+        }
+        
+        .mySlides img {
+            max-height: 500px;
+            width: auto;
+            max-width: 100%;
+            border: 1px solid #333;
+        }
+        
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            margin-top: -22px;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+        
+        .prev:hover, .next:hover {
+            background-color: rgba(255,255,255,0.8);
+            color: #000;
+        }
+        
+        .dot-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 2px;
+            background-color: #333;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+        
+        .active, .dot:hover {
+            background-color: #fff;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+            text-align: center;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            margin: 0 10px;
+            font-size: 20px;
+        }
+        
+        .copyright {
+            color: #777;
+            font-size: 14px;
+        }
+        
+        /* Page-specific styles */
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            letter-spacing: 3px;
+        }
+        
+        /* Show Dates Page */
+        .show-date {
+            background-color: #111;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 3px solid #fff;
+        }
+        
+        .show-date h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .show-date p {
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        
+        /* Photos Page */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+        
+        .photo-item img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Videos Page */
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .video-item {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-item iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid #333;
+        }
+        
+        /* Merch Page */
+        .merch-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .merch-item {
+            background-color: #111;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .merch-item img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+        
+        .merch-item h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .merch-item p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #fff;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ccc;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .bio-section {
+                flex-direction: column;
+            }
+            
+            .bio-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">BAD-X THA BOSS</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#show-dates">Show Dates</a></li>
+                    <li><a href="#photos">Photos</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#merch">Merch: Fen-Fen</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <h1>BAD-X THA BOSS</h1>
+            <p>INTERNATIONAL DJ • PRODUCER • FEN-FEN CLOTHING CEO</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="container">
+            <div class="bio-section">
+                <div class="bio-text">
+                    <h2>ABOUT BAD-X THA BOSS</h2>
+                    <p>International DJ and music enthusiast Bad-X Tha Boss hails out of Bog Walk, Jamaica. When not performing, he spends his time in the studio creating his own music... aided by over a decade of music experience and an upbringing in a very musically-influenced environment.</p>
+                    <p>Having spent many years playing at all of the major local night clubs in Jamaica (alongside hard-hitters and national acts alike), holding multiple residencies, DJing special events and touring the world, Bad-X Tha Boss has had a lot of time to develop his style.</p>
+                    <p>For him, it's all about mood and a deep, energetic groove... playing those tracks that get you tapping your feet and nodding your head without you realizing it, regardless of genre, tempo, style, or release date. Don't be surprised when you suddenly find yourself dancing.</p>
+                </div>
+                <div class="bio-images">
+                    <img src="Picture1.jpg" alt="BADX">
+                    <img src="Picture2.jpg" alt="ARC 2026">
+                    <img src="1.jpg" alt="BAD-X Residence">
+                    <img src="3.jpg" alt="BAD-X Tha Boss">
+                </div>
+            </div>
+
+            <!-- Slideshow -->
+            <div class="slideshow-container">
+                <div class="mySlides fade">
+                    <img src="1.jpg" alt="Event Flyer 1">
+                </div>
+                
+                <div class="mySlides fade">
+                    <img src="2.jpg" alt="Event Flyer 2">
+                </div>
+                
+                <div class="mySlides fade">
+                    <img src="3.jpg" alt="Event Flyer 3">
+                </div>
+                
+                <div class="mySlides fade">
+                    <img src="4.jpg" alt="Event Flyer 4">
+                </div>
+                
+                <div class="mySlides fade">
+                    <img src="5.jpg" alt="Event Flyer 5">
+                </div>
+                
+                <div class="mySlides fade">
+                    <img src="6.jpg" alt="Event Flyer 6">
+                </div>
+                
+                <a class="prev" onclick="plusSlides(-1)">❮</a>
+                <a class="next" onclick="plusSlides(1)">❯</a>
+            </div>
+            
+            <div class="dot-container">
+                <span class="dot" onclick="currentSlide(1)"></span> 
+                <span class="dot" onclick="currentSlide(2)"></span> 
+                <span class="dot" onclick="currentSlide(3)"></span> 
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+                <span class="dot" onclick="currentSlide(6)"></span>
+            </div>
+        </section>
+
+        <!-- Show Dates Page -->
+        <section id="show-dates" class="container" style="display: none;">
+            <h2 class="page-title">SHOW DATES</h2>
+            
+            <div class="show-date">
+                <h3>FINAL ULTRA LOUNGE</h3>
+                <p>August 8th, 2025</p>
+                <p>76 Main Street, Ocho Rios</p>
+                <p>Doors open at 3PM</p>
+            </div>
+            
+            <div class="show-date">
+                <h3>C4 COMMERCIAL COMPLEX</h3>
+                <p>Sunday, July 13, 2025</p>
+                <p>Draxhall, St. Ann</p>
+                <p>Music by BMX</p>
+            </div>
+            
+            <div class="show-date">
+                <h3>HAWT DROPS EVENT</h3>
+                <p>June 30, 2023</p>
+                <p>Ewarton Sports Complex, St. Catherine</p>
+                <p>Music by BIDX THA 8:03</p>
+            </div>
+            
+            <div class="show-date">
+                <h3>PILL WEDNESDAYS ENT</h3>
+                <p>Every Wednesday</p>
+                <p>Tawes Meadows, Spanish Town, St. Catherine</p>
+                <p>Music by Krazy Empire Sound System</p>
+            </div>
+            
+            <div class="show-date">
+                <h3>RED LEATHER VOL</h3>
+                <p>Saturday, November 2023</p>
+                <p>Ewarton Sports Complex, St. Catherine</p>
+                <p>Music by BADY THA BOSS</p>
+            </div>
+        </section>
+
+        <!-- Photos Page -->
+        <section id="photos" class="container" style="display: none;">
+            <h2 class="page-title">PHOTOS</h2>
+            
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="1.jpg" alt="Event Photo 1">
+                </div>
+                <div class="photo-item">
+                    <img src="2.jpg" alt="Event Photo 2">
+                </div>
+                <div class="photo-item">
+                    <img src="3.jpg" alt="Event Photo 3">
+                </div>
+                <div class="photo-item">
+                    <img src="4.jpg" alt="Event Photo 4">
+                </div>
+                <div class="photo-item">
+                    <img src="5.jpg" alt="Event Photo 5">
+                </div>
+                <div class="photo-item">
+                    <img src="6.jpg" alt="Event Photo 6">
+                </div>
+                <div class="photo-item">
+                    <img src="Picture1.jpg" alt="BADX">
+                </div>
+                <div class="photo-item">
+                    <img src="Picture2.jpg" alt="ARC 2026">
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Page -->
+        <section id="videos" class="container" style="display: none;">
+            <h2 class="page-title">VIDEOS</h2>
+            
+            <div class="video-container">
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/example1" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/example2" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/example3" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <p style="text-align: center;">More videos coming soon!</p>
+        </section>
+
+        <!-- Merch Page -->
+        <section id="merch" class="container" style="display: none;">
+            <h2 class="page-title">FEN-FEN MERCH</h2>
+            
+            <div class="merch-items">
+                <div class="merch-item">
+                    <img src="Picture1.jpg" alt="Fen-Fen T-Shirt">
+                    <h3>FEN-FEN T-SHIRT</h3>
+                    <p>Black and white logo t-shirt</p>
+                    <div class="price">$30.00</div>
+                    <button class="btn">ADD TO CART</button>
+                </div>
+                
+                <div class="merch-item">
+                    <img src="Picture2.jpg" alt="Fen-Fen Hoodie">
+                    <h3>FEN-FEN HOODIE</h3>
+                    <p>Premium quality hoodie</p>
+                    <div class="price">$60.00</div>
+                    <button class="btn">ADD TO CART</button>
+                </div>
+                
+                <div class="merch-item">
+                    <img src="3.jpg" alt="Fen-Fen Cap">
+                    <h3>FEN-FEN CAP</h3>
+                    <p>Adjustable snapback cap</p>
+                    <div class="price">$25.00</div>
+                    <button class="btn">ADD TO CART</button>
+                </div>
+                
+                <div class="merch-item">
+                    <img src="4.jpg" alt="Fen-Fen Sticker Pack">
+                    <h3>STICKER PACK</h3>
+                    <p>Set of 5 vinyl stickers</p>
+                    <div class="price">$10.00</div>
+                    <button class="btn">ADD TO CART</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-soundcloud"></i></a>
+            </div>
+            <p class="copyright">© 2023 BAD-X THA BOSS. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between pages
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hide all sections
+                document.querySelectorAll('main > section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show selected section
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Show home page by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('home').style.display = 'block';
+        });
+        
+        // Slideshow functionality
+        let slideIndex = 1;
+        showSlides(slideIndex);
+        
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+        
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+        
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex-1].style.display = "block";  
+            dots[slideIndex-1].className += " active";
+        }
+        
+        // Auto-advance slideshow
+        setInterval(function() {
+            plusSlides(1);
+        }, 5000);
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
